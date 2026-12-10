@@ -1,7 +1,7 @@
 // The 3 A.M. Refactor Commit Message, in One Line
 // make.fun entry: writes one commit message to /output/entry.txt
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
   "cleanup: moved 4,300 lines to utils/ and deleted the user_id column; logic remains identical for all remaining, non-user entities.";
@@ -14,5 +14,9 @@ if (ENTRY.trim().length === 0) {
   throw new Error("entry is only white space");
 }
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY, "utf8");
+const OUT_DIR =
+  process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(OUT_DIR, { recursive: true });
+const OUT_FILE = `${OUT_DIR}/entry.txt`;
+writeFileSync(OUT_FILE, ENTRY, "utf8");
+chmodSync(OUT_FILE, 0o644);
