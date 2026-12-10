@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "refactor: renamed `temp` in 1 file and 213 others I met along the way; the codebase is 214 files cleaner and one login page lighter.";
+  "cleanup: moved 4,300 lines to utils/ and deleted the user_id column; logic remains identical for all remaining, non-user entities.";
 
 const MAX_CHARS = 160;
 if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
